@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vinoota | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+    :root {
+      --bg-color: #0f172a;
+      --text-color: #f1f5f9;
+      --accent-color: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.5);
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      --glass-hover-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 40%, #020617 100%);
+      min-height: 100vh;
+    }
+
+    /* Background animated glow orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      animation: float 20s infinite alternate ease-in-out;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background-color: var(--accent-glow);
+      top: 10%;
+      left: 20%;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background-color: rgba(139, 92, 246, 0.3);
+      bottom: 20%;
+      right: 15%;
+      animation-delay: -5s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(50px, 100px) scale(1.2);
+      }
+      100% {
+        transform: translate(-50px, 50px) scale(0.9);
+      }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Header/Hero Section */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      margin-bottom: 4rem;
+    }
+
+    .hero p.greeting {
+      font-size: 1.2rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      margin-bottom: 1rem;
+      animation: slideUp 0.8s ease-out backwards;
+    }
+
+    .hero h1 {
+      font-size: 5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, #cbd5e1 50%, var(--accent-color) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: slideUp 0.8s ease-out 0.2s backwards;
+    }
+
+    .hero .skills-roles {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #94a3b8;
+      animation: slideUp 0.8s ease-out 0.4s backwards;
+    }
+
+    /* Profile Image */
+    .avatar-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+    
+    .speech-bubble {
+      position: absolute;
+      top: 10px;
+      right: -80px;
+      background: var(--text-color);
+      color: var(--bg-color);
+      padding: 12px 24px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+      transform-origin: bottom left;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.8s both;
+      z-index: 10;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 20px;
+      border-width: 15px 15px 0 0;
+      border-style: solid;
+      border-color: var(--text-color) transparent transparent transparent;
+    }
+
+    .profile-img {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--glass-border);
+      box-shadow: 0 0 30px var(--accent-glow);
+      animation: slideUp 0.8s ease-out backwards;
+      transition: transform 0.3s ease;
+    }
+    .profile-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Glassmorphism Classes */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .glass-panel:hover {
+      transform: translateY(-5px);
+      background: var(--glass-hover-bg);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      text-align: center;
+      background: linear-gradient(90deg, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    /* Education Timeline Items */
+    .timeline-item {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 2rem;
+      border-left: 2px solid var(--glass-border);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .timeline-item h3 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+    }
+
+    /* Skill Tags */
+    .skill-tag {
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-color);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .skill-tag:hover {
+      background: rgba(56, 189, 248, 0.2);
+      transform: scale(1.05);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+      .orb {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <main class="container">
+    <!-- Navigation / Header -->
+    <header style="display: flex; justify-content: space-between; padding: 2rem 0; align-items: center;">
+      <div style="font-size: 1.5rem; font-weight: 800; color: var(--text-color);">
+        VINOOTA<span style="color: var(--accent-color);">.</span>
+      </div>
+      <a href="#contact" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">Get In Touch</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="avatar-container">
+        <img src="profile.png" alt="Vinoota Profile Picture" class="profile-img" />
+        <div class="speech-bubble">Hi, I am Vinoota! ✨</div>
+      </div>
+      <p class="greeting">Welcome to my universe</p>
+      <h1>Vinoota</h1>
+      <p class="skills-roles">
+        Frontend Developer • Backend Developer • System Designer
+      </p>
+      <div style="margin-top: 3rem;">
+        <a href="#about" class="skill-tag" style="text-decoration: none; display: inline-block;">
+          Discover My Journey
+        </a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="glass-panel" style="margin-bottom: 4rem;">
+      <h2 class="section-title">About Me</h2>
+      <div style="font-size: 1.2rem; color: #cbd5e1; max-width: 800px; margin: 0 auto; text-align: center;">
+        <p style="margin-bottom: 1rem;">
+          I am Vinoota, an aspiring software developer hailing from the vibrant district of Bidar, Karnataka. 
+          With a passion for technology and building robust systems, I am constantly learning and seeking new challenges.
+        </p>
+        <p>
+          I have clear goals to achieve in my professional life and I'm actively looking for good opportunities to grow, 
+          contribute, and make a significant impact in the tech industry.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section style="margin-bottom: 4rem;">
+      <h2 class="section-title">My Expertise</h2>
+      <div class="grid-3">
+        <div class="glass-panel">
+          <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-color);">Frontend Development</h3>
+          <p style="color: #94a3b8;">
+            Crafting beautiful, responsive, and highly interactive user interfaces. I focus on creating seamless experiences 
+            that delight users and bring designs to life.
+          </p>
+        </div>
+        <div class="glass-panel">
+          <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-color);">Backend Development</h3>
+          <p style="color: #94a3b8;">
+            Building robust, scalable, and secure server-side applications. I ensure that the hidden engines 
+            powering web applications run smoothly and efficiently.
+          </p>
+        </div>
+        <div class="glass-panel">
+          <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-color);">System Design</h3>
+          <p style="color: #94a3b8;">
+            Architecting complex software systems. I analyze requirements and design scalable structures 
+            that can handle growth and perform reliably under load.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="glass-panel">
+      <h2 class="section-title">Education Journey</h2>
+      <div style="max-width: 800px; margin: 0 auto; padding: 2rem 0;">
+        
+        <div class="timeline-item">
+          <h3>B.E. (Bachelor of Engineering) - 2nd Semester</h3>
+          <p>Guru Nanak Dev Engineering College, Bidar</p>
+          <div style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--accent-color);">Currently Studying</div>
+        </div>
+
+        <div class="timeline-item">
+          <h3>1st & 2nd PU</h3>
+          <p>SVV College</p>
+          <div style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--accent-color);">Completed</div>
+        </div>
+
+        <div class="timeline-item">
+          <h3>10th Standard</h3>
+          <p>Guru Nanak Dev Public School</p>
+          <div style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--accent-color);">Completed</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" style="text-align: center; margin: 6rem 0 2rem 0; padding: 2rem; border-top: 1px solid var(--glass-border);">
+      <h2 style="font-size: 2rem; margin-bottom: 1rem;">Let's Build Something Great</h2>
+      <p style="color: #94a3b8; margin-bottom: 2rem; max-width: 600px; margin: 0 auto 2rem auto;">
+        I am actively looking for opportunities to grow and apply my skills in frontend, backend, and system design.
+      </p>
+      <a href="mailto:contact@vinoota.com" class="skill-tag" style="text-decoration: none; display: inline-block;">
+        Contact Me
+      </a>
+      <div style="margin-top: 4rem; color: #64748b; font-size: 0.9rem;">
+        © 2024 Vinoota. Custom Design.
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>
